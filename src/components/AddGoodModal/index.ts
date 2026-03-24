@@ -1,0 +1,1 @@
+export { AddGoodModal } from "./AddGoodModal";

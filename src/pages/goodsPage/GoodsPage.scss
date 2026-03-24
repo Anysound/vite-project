@@ -1,0 +1,452 @@
+// ─── Layout ──────────────────────────────────────────────────────────────────
+.gp {
+  min-height: 100vh;
+  background: #f3f4f6;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+// ─── Header ──────────────────────────────────────────────────────────────────
+.gp-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: #fff;
+  padding: 0 32px;
+  height: 56px;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+
+  &__title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #fff;
+    margin: 0;
+    white-space: nowrap;
+  }
+}
+
+.gp-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  padding: 0 14px;
+  height: 36px;
+  color: #9ca3af;
+
+  input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 14px;
+    color: #111827;
+
+    &::placeholder {
+      color: #9ca3af;
+    }
+  }
+}
+
+.gp-logout {
+  padding: 6px 16px;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  border-radius: 7px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s, color 0.15s;
+
+  &:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+  }
+}
+
+// ─── Main ────────────────────────────────────────────────────────────────────
+.gp-main {
+  flex: 1;
+  padding: 24px 32px 40px;
+}
+
+.gp-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+// ─── Section bar ─────────────────────────────────────────────────────────────
+.gp-section-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid #f3f4f6;
+
+  &__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  &__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+}
+
+.gp-icon-btn {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #6b7280;
+  transition: border-color 0.15s, color 0.15s;
+
+  &:hover {
+    border-color: #3b4de8;
+    color: #3b4de8;
+  }
+}
+
+.gp-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 18px;
+  height: 36px;
+  border: none;
+  border-radius: 8px;
+  background: #3b4de8;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+
+  &:hover {
+    opacity: 0.9;
+  }
+}
+
+// ─── Messages ────────────────────────────────────────────────────────────────
+.gp-msg {
+  padding: 48px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 15px;
+
+  &--error {
+    color: #ef4444;
+  }
+}
+
+// ─── Empty state ─────────────────────────────────────────────────────────────
+.gp-empty {
+  padding: 56px 24px;
+  text-align: center;
+
+  &__title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #374151;
+    margin: 0 0 6px;
+  }
+
+  &__text {
+    font-size: 14px;
+    color: #9ca3af;
+    margin: 0;
+  }
+}
+
+// ─── Table ───────────────────────────────────────────────────────────────────
+.gp-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  &__th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 500;
+    color: #9ca3af;
+    border-bottom: 1px solid #f3f4f6;
+    white-space: nowrap;
+
+    &:not(:nth-child(2)) {
+      text-align: center;
+    }
+
+    &--check {
+      width: 48px;
+      padding-right: 0;
+    }
+
+    &--sortable {
+      cursor: pointer;
+      user-select: none;
+
+      &:hover {
+        color: #6b7280;
+
+        .gp-sort-ico polyline {
+          stroke: #9ca3af;
+        }
+      }
+    }
+
+    &--center {
+      text-align: center;
+    }
+
+    &--right {
+      text-align: right;
+    }
+  }
+
+  &__row {
+    border-bottom: 1px solid #f3f4f6;
+    transition: background 0.12s;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      background: #fafafa;
+    }
+
+    &--selected {
+      background: #eff6ff;
+    }
+  }
+
+  &__td {
+    padding: 14px 16px;
+    font-size: 14px;
+    color: #374151;
+    vertical-align: middle;
+
+    &--check {
+      width: 48px;
+      padding-right: 0;
+    }
+
+    &--vendor {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    &--sku {
+      color: #6b7280;
+      font-size: 13px;
+    }
+
+    &--center {
+      text-align: center;
+    }
+
+    &--right {
+      text-align: right;
+    }
+
+    &--price {
+      font-size: 14px;
+      font-weight: 500;
+      color: #111827;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    &--actions {
+      width: 96px;
+      white-space: nowrap;
+    }
+  }
+}
+
+// ─── Checkbox ────────────────────────────────────────────────────────────────
+.gp-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #3b4de8;
+}
+
+// ─── Product cell ────────────────────────────────────────────────────────────
+.gp-product {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  &__thumb {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    object-fit: cover;
+    background: #f3f4f6;
+    flex-shrink: 0;
+  }
+
+  &__name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #111827;
+    max-width: 280px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__cat {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 2px;
+  }
+}
+
+// ─── Rating ──────────────────────────────────────────────────────────────────
+.gp-rating {
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+
+  &--low {
+    color: #ef4444;
+  }
+}
+
+// ─── Row action buttons ───────────────────────────────────────────────────────
+.gp-btn-add,
+.gp-btn-more {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.15s;
+
+  &:hover {
+    opacity: 0.8;
+  }
+}
+
+.gp-btn-add {
+  background: #3b4de8;
+  color: #fff;
+  margin-right: 6px;
+}
+
+.gp-btn-more {
+  background: #f3f4f6;
+  color: #6b7280;
+}
+
+// ─── Footer ──────────────────────────────────────────────────────────────────
+.gp-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.gp-footer__info {
+  font-size: 13px;
+  color: #6b7280;
+
+  b {
+    font-weight: 600;
+    color: #374151;
+  }
+}
+
+// ─── Pagination ──────────────────────────────────────────────────────────────
+.gp-pagination {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  &__arrow {
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 7px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: #6b7280;
+    transition: border-color 0.15s, color 0.15s;
+
+    &:hover:not(:disabled) {
+      border-color: #3b4de8;
+      color: #3b4de8;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  }
+
+  &__page {
+    width: 32px;
+    height: 32px;
+    border: 1.5px solid #e5e7eb;
+    border-radius: 7px;
+    background: #fff;
+    font-size: 13px;
+    font-weight: 500;
+    color: #374151;
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+
+    &:hover:not(&--active) {
+      border-color: #3b4de8;
+      color: #3b4de8;
+    }
+
+    &--active {
+      background: #3b4de8;
+      border-color: #3b4de8;
+      color: #fff;
+    }
+  }
+}
+
+// ─── Sort icon ───────────────────────────────────────────────────────────────
+.gp-sort-ico {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  flex-shrink: 0;
+
+  polyline {
+    transition: stroke 0.15s;
+  }
+
+  &--asc polyline:first-child,
+  &--desc polyline:last-child {
+    stroke: #3b4de8;
+  }
+}
