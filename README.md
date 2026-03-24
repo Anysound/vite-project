@@ -1,73 +1,177 @@
-# React + TypeScript + Vite
+# Goods Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+E-commerce goods management app with authentication, filterable/sortable product table, and local goods storage.
 
-Currently, two official plugins are available:
+## Tech Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Layer       | Technology                        |
+| ----------- | --------------------------------- |
+| Framework   | React 19 + TypeScript 5.9        |
+| Build       | Vite 8                           |
+| Routing     | React Router DOM 7               |
+| Validation  | Zod 4                            |
+| Styling     | SCSS (sass-embedded)             |
+| Linting     | ESLint 9 + typescript-eslint     |
+| API         | [DummyJSON](https://dummyjson.com) |
 
-## React Compiler
+## Getting Started
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# install
+npm install
 
-## Expanding the ESLint configuration
+# create env (required)
+echo "VITE_API_URL=https://dummyjson.com" > .env
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+# dev server
+npm run dev
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+# type-check + production build
+npm run build
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# preview production build
+npm run preview
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Project Structure
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
+src/
+├── App.tsx                          # Router setup
+├── main.tsx                         # Entry point
+├── LoginForm.tsx                    # Login page
+├── LoginForm.scss
+├── index.css                        # Global styles
+│
+├── pages/
+│   ├── mainPage/
+│   │   └── MainPage.tsx             # "/" — auth gate (login or redirect)
+│   └── goodsPage/
+│       ├── GoodsPage.tsx            # "/goods" — protected product table
+│       └── GoodsPage.scss
+│
+├── components/
+│   ├── ErrorBoundary.tsx            # React error boundary
+│   ├── ProtectedRoute.tsx           # Token-based route guard
+│   ├── Input/                       # Reusable input with icons & validation
+│   ├── AddGoodModal/                # Modal form for adding goods
+│   ├── Toast/                       # Auto-dismiss notification
+│   └── LinkToGoods/                 # Authorized user redirect link
+│
+├── hooks/
+│   └── useLocalStorage.ts           # Generic localStorage ↔ state sync
+│
+├── lib/
+│   ├── auth.ts                      # Token get/set/remove (localStorage + sessionStorage)
+│   ├── api.ts                       # API endpoints + Zod response schemas
+│   ├── loginSchema.ts               # Login form validation
+│   ├── addGoodSchema.ts             # Add-good form validation
+│   ├── goodsHelpers.ts              # Sort, format, pagination, local storage utils
+│   └── goodsHandlers.ts            # Pure handler functions (toggle, filter, logout)
+│
+├── types/
+│   └── goods.ts                     # Product, SortKey, SortState interfaces
+│
+├── icons/                           # Memoized SVG icon components
+│   ├── index.ts                     # Barrel export
+│   ├── IconUser.tsx                 # Login form icons
+│   ├── IconLock.tsx
+│   ├── IconX.tsx
+│   ├── IconEye.tsx
+│   ├── IconWave.tsx
+│   ├── IcoSearch.tsx                # Goods page icons
+│   ├── IcoRefresh.tsx
+│   ├── IcoPlus.tsx
+│   ├── IcoMore.tsx
+│   ├── IcoChevron.tsx
+│   └── IcoSort.tsx
+│
+└── assets/
+    └── hero.png, react.svg, vite.svg
+```
+
+## Features
+
+### Authentication
+
+- Login form with Zod field-level validation (on blur after first submit)
+- Token stored in **localStorage** (remember me) or **sessionStorage** (clears on tab close)
+- Protected routes redirect unauthorized users to `/`
+- 401 API responses trigger automatic logout
+
+### Goods Table
+
+- **Pagination** — 20 items per page, server-side via `limit`/`skip`
+- **Search** — 400ms debounced, filters both API and locally-added goods by title, brand, SKU
+- **Sorting** — click column headers to cycle: none → asc → desc → none; persisted in localStorage
+- **Selection** — per-row checkboxes with select-all (indeterminate state)
+- **Empty state** — shown when no products match the search query
+- **Refresh** — resets search, pagination, and sort to initial state
+
+### Add Good (Modal)
+
+- 4 fields: title, price, brand, SKU — validated with Zod
+- Saved to **sessionStorage** (persists for the session, cleared on tab close)
+- Appended at the end of the product list
+- Success toast notification (3s auto-dismiss)
+
+### Error Handling
+
+| Scenario                | Behavior                              |
+| ----------------------- | ------------------------------------- |
+| Network failure         | Error message displayed in UI         |
+| 401 Unauthorized        | Token cleared, redirect to login      |
+| Zod parse failure       | "Сервер вернул неожиданный ответ"     |
+| React render error      | ErrorBoundary with retry button       |
+| Missing `VITE_API_URL`  | Build-time error                      |
+
+### Accessibility
+
+- `aria-label` on all icon buttons, checkboxes, and inputs
+- `aria-invalid` + `aria-describedby` on form fields with errors
+- `role="dialog"` + `aria-modal="true"` on modal
+- `role="alert"` + `aria-live="polite"` on toast notifications
+- `aria-current="page"` on active pagination button
+- `htmlFor` / `id` linking on modal form labels
+
+### Performance
+
+- **AbortController** — cancels in-flight API requests on page/query change
+- **Debounced search** — 400ms delay prevents request spam
+- **`useMemo`** — memoized product list (filter + sort)
+- **`useCallback`** — stable handler references for child components
+- **`React.memo`** — all 11 icon components memoized with `displayName`
+- **`createPortal`** — modal rendered outside component tree
+
+## Routes
+
+| Path     | Component        | Auth Required |
+| -------- | ---------------- | ------------- |
+| `/`      | MainPage         | No            |
+| `/goods` | GoodsPage        | Yes           |
+| `/*`     | Redirect to `/`  | —             |
+
+## Environment Variables
+
+| Variable       | Required | Description           |
+| -------------- | -------- | --------------------- |
+| `VITE_API_URL` | Yes      | DummyJSON base URL    |
+
+## API Endpoints Used
+
+| Method | Endpoint                             | Purpose                |
+| ------ | ------------------------------------ | ---------------------- |
+| POST   | `/auth/login`                        | Authenticate user      |
+| GET    | `/auth/products?limit=20&skip=N`     | Fetch paginated goods  |
+| GET    | `/auth/products/search?q=X&limit=20` | Search goods           |
+
+## Test Credentials
+
+DummyJSON provides test users. Example:
+
+```
+Username: emilys
+Password: emilyspass
+```
+
+See [dummyjson.com/users](https://dummyjson.com/users) for more.
